@@ -1,0 +1,384 @@
+/* ============================
+   LeetCode Black + Yellow Theme
+   ============================ */
+
+/* Floating Button */
+#leet-ai-assistant-btn {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 56px;
+  height: 56px;
+  background: var(--yellow);
+  color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 6px 18px rgba(255, 161, 22, 0.45);
+  z-index: 10000;
+  transition: transform .25s ease, box-shadow .25s ease, background .2s;
+  border: none;
+}
+
+#leet-ai-assistant-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 22px rgba(255, 161, 22, .6);
+}
+
+#leet-ai-assistant-btn:active {
+  transform: scale(.97);
+}
+
+/* 🔥 Panel */
+#leet-ai-panel {
+  position: fixed;
+  bottom: 88px;
+  right: 20px;
+  width: 420px;
+  max-height: 640px;
+  background: var(--black);
+  border-radius: var(--radius);
+  box-shadow: 0 0 28px rgba(0,0,0,0.8);
+  z-index: 10001;
+  display: none;
+  flex-direction: column;
+  font-family: var(--font);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* Header */
+.leet-ai-header {
+  padding: 14px 18px;
+  background: #111;
+  color: var(--yellow);
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.leet-ai-header h3 {
+  margin: 0;
+  letter-spacing: .4px;
+}
+
+#leet-ai-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  border: none;
+  background: #1a1a1a;
+  color: var(--yellow);
+  transition: var(--transition);
+}
+
+#leet-ai-close:hover {
+  background: var(--yellow);
+  color: #000;
+}
+
+/* Tabs */
+.leet-ai-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: #0f0f0f;
+}
+
+.leet-ai-tab {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--gray);
+  transition: var(--transition);
+  border-bottom: 2px solid transparent;
+}
+
+.leet-ai-tab:hover {
+  color: var(--yellow);
+  background: #0a0a0a;
+}
+
+.leet-ai-tab.active {
+  color: var(--yellow);
+  border-bottom-color: var(--yellow);
+  background: #000;
+}
+
+/* Body Container */
+.leet-ai-body {
+  padding: 18px;
+  overflow-y: auto;
+  color: #d6d6d6;
+  flex: 1;
+}
+
+/* Action Button */
+.leet-ai-action-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--yellow);
+  color: #000;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 12px;
+}
+
+.leet-ai-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(255, 161, 22, .4);
+}
+
+.leet-ai-action-btn:active {
+  transform: translateY(0);
+}
+
+/* Response Box */
+.leet-ai-response {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  max-height: 280px;
+  overflow-y: auto;
+  background: #0f0f0f;
+  color: var(--gray);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.leet-ai-response .loading {
+  color: var(--yellow);
+}
+
+.leet-ai-response .error {
+  color: #ff4d4d;
+}
+
+.leet-ai-response .response-content {
+  white-space: pre-wrap;
+}
+
+/* Scrollbar */
+.leet-ai-response::-webkit-scrollbar,
+.leet-ai-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.leet-ai-response::-webkit-scrollbar-thumb,
+.leet-ai-body::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+.leet-ai-response::-webkit-scrollbar-thumb:hover,
+.leet-ai-body::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* ============================
+   Popup Styles
+   ============================ */
+
+:root {
+  --black: #0c0c0c;
+  --dark: #121212;
+  --gray: #b4b4b4;
+  --border: #2a2a2a;
+  --yellow: #ffa116;
+  --yellow-glow: rgba(255, 161, 22, 0.4);
+  --success: #10b981;
+  --error: #ef4444;
+  --transition: 250ms cubic-bezier(.25, .8, .25, 1);
+  --radius: 12px;
+  --font: 'Inter', sans-serif;
+}
+
+/* --- base --- */
+body {
+  margin: 0;
+  padding: 0;
+  width: 400px;
+  background: var(--black);
+  font-family: var(--font);
+  color: white;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- layout --- */
+.app-container {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* --- header --- */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-icon {
+  background: var(--yellow);
+  color: black;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+}
+
+.brand-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: white;
+  opacity: 0.92;
+  letter-spacing: 0.35px;
+}
+
+/* --- status indicator --- */
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  transition: var(--transition);
+  border: 1px solid var(--border);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+/* connected state */
+.status-banner.connected {
+  border-color: var(--success);
+  background: rgba(16, 185, 129, 0.1);
+}
+.status-banner.connected .status-dot {
+  background: var(--success);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.9);
+}
+
+/* disconnected state */
+.status-banner.disconnected {
+  border-color: var(--error);
+  background: rgba(239, 68, 68, 0.1);
+}
+.status-banner.disconnected .status-dot {
+  background: var(--error);
+}
+
+/* --- features --- */
+.section-title {
+  font-size: 15px;
+  color: var(--yellow);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.feature-list {
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0;
+  overflow: hidden;
+}
+
+.feature-list li {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--dark);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  color: var(--gray);
+  transition: var(--transition);
+}
+
+.feature-list li:last-child {
+  border-bottom: none;
+}
+
+.feature-list li:hover {
+  color: var(--yellow);
+  background: black;
+  transform: translateX(2px);
+  border-left: 3px solid var(--yellow);
+}
+
+.arrow {
+  font-size: 16px;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.feature-list li:hover .arrow {
+  opacity: 1;
+}
+
+/* --- instructions --- */
+.instructions-box {
+  background: var(--dark);
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.instructions-box h3 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--yellow);
+}
+
+.instructions-box ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--gray);
+  line-height: 1.55;
+}
+
+/* --- footer --- */
+.footer {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--gray);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  opacity: 0.6;
+}
+
+/* Tab content visibility */
+.leet-ai-tab-content {
+  display: none;
+}
+
+.leet-ai-tab-content.active {
+  display: block;
+}
